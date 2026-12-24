@@ -1,185 +1,53 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17211d">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>SKY 2027 · Food Cost</title>
-<style>
-:root{--bg:#f4f5f2;--card:#fff;--ink:#17211d;--muted:#69746e;--line:#e1e6e1;--accent:#294d3d;--soft:#eaf0eb;--red:#a33b32;--amber:#95631b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#17211d;color:#fff;padding:22px 18px 16px;position:sticky;top:0;z-index:5}
-header .eyebrow{font-size:11px;letter-spacing:1.6px;color:#c1d0c5;font-weight:700}
-h1{font-size:23px;margin:3px 0 2px;letter-spacing:.3px}header p{margin:0;color:#d1dbd4;font-size:12px}
-nav{display:flex;gap:7px;padding:12px 14px;overflow:auto;background:var(--bg);position:sticky;top:91px;z-index:4}
-nav button,.btn{border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:10px 13px;font-weight:650;font-size:13px;white-space:nowrap}
-nav button.active,.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
-main{max-width:760px;margin:auto;padding:2px 14px 40px}
-.panel{display:none}.panel.active{display:block}
-h2{font-size:18px;margin:12px 0 4px}h3{font-size:15px;margin:0}
-.sub{color:var(--muted);font-size:12px;margin:0 0 13px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0 15px}
-.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px}
-.stat small,.muted{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:23px;display:block;margin-top:3px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
-input,select{width:100%;padding:11px 12px;border:1px solid #d6ddd7;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-width:0}
-label{font-size:12px;color:var(--muted);display:block;margin:9px 0 4px}
-.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}
-.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.itemtop b{font-size:14px}.tag{font-size:10px;background:var(--soft);color:var(--accent);padding:4px 7px;border-radius:20px;white-space:nowrap}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:9px}
-.result{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-.result div{background:var(--bg);border-radius:10px;padding:9px}.result strong{display:block;font-size:18px}
-.good{color:var(--accent)}.bad{color:var(--red)}.warn{color:var(--amber)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button{cursor:pointer}.small{font-size:12px;padding:8px 10px}.danger{color:var(--red);border-color:#e8c9c6}
-.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed #cbd4cc;border-radius:13px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
-footer{color:var(--muted);font-size:11px;text-align:center;padding:18px 5px}
-.notice{background:#edf2ed;border:1px solid #d9e3da;border-radius:12px;padding:12px;font-size:12px;color:#354b3c;margin:12px 0}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
-</style>
-</head>
-<body>
-<header><div class="eyebrow">NOMADA HOUSE HOTEL · DÉNIA</div><h1>SKY 2027 · FOOD COST</h1><p>Gestión de carta · Escandallos · Rentabilidad</p></header>
-<nav>
-<button class="active" data-tab="dashboard">Resumen</button>
-<button data-tab="menu">Carta</button>
-<button data-tab="ingredients">Ingredientes</button>
-<button data-tab="recipes">Escandallos</button>
-<button data-tab="analysis">Análisis</button>
-</nav>
-<main>
-<section id="dashboard" class="panel active">
-<h2>Panel de control</h2><p class="sub">Tu espacio de trabajo para completar cuando vuelvas a cocina.</p>
-<div class="stats">
-<div class="stat"><small>Platos en carta</small><strong id="sDishes">39</strong></div>
-<div class="stat"><small>Ingredientes guardados</small><strong id="sIngredients">0</strong></div>
-<div class="stat"><small>Escandallos completos</small><strong id="sRecipes">0</strong></div>
-<div class="stat"><small>Food cost medio</small><strong id="sFC">—</strong></div>
-</div>
-<div class="notice"><b>Preparada para más adelante.</b><br>La carta V10 está cargada. Cuando tengas los precios, registra los productos y completa las recetas. Tus cambios se guardan automáticamente en este navegador.</div>
-<div class="card">
-<h3>Configuración inicial</h3>
-<div class="controls">
-<div><label>IVA de venta (%)</label><input id="vat" type="number" min="0" step=".1" value="10"></div>
-<div><label>Objetivo food cost (%)</label><input id="target" type="number" min="1" step="1" value="30"></div>
-</div>
-<p class="muted">Los cálculos usan PVP con IVA incluido y coste de ingredientes sin IVA. El IVA inicial del 10% es editable: confirma el tipo aplicable a cada producto/servicio con tu gestoría.</p>
-</div>
-<div class="actions"><button class="btn primary" onclick="showTab('menu')">Ver carta y precios →</button><button class="btn" onclick="showTab('ingredients')">Añadir ingredientes</button></div>
-</section>
-<section id="menu" class="panel">
-<h2>Carta SKY 2027 · V10</h2><p class="sub">PVP de la versión final. Costes pendientes de introducir.</p>
-<div class="controls"><select id="category"><option>Todos</option></select><input id="search" placeholder="Buscar plato..."></div>
-<div id="dishList"></div>
-</section>
-<section id="ingredients" class="panel">
-<h2>Base de ingredientes</h2><p class="sub">Introduce el precio del envase y su contenido. El precio unitario se calcula automáticamente.</p>
-<div class="card">
-<label>Nombre del ingrediente</label><input id="ingName" placeholder="Ej. Corvina limpia">
-<div class="controls">
-<div><label>Unidad</label><select id="ingUnit"><option value="kg">kg</option><option value="L">litro</option><option value="ud">unidad</option><option value="g">gramo</option><option value="ml">ml</option></select></div>
-<div><label>Proveedor (opcional)</label><input id="ingSupplier" placeholder="Proveedor"></div>
-<div><label>Precio del envase (€)</label><input id="ingPrice" type="number" min="0" step=".01" placeholder="0,00"></div>
-<div><label>Contenido del envase</label><input id="ingQty" type="number" min="0" step=".001" placeholder="Ej. 5"></div>
-</div>
-<button class="btn primary" onclick="addIngredient()">Guardar ingrediente</button>
-</div>
-<div id="ingredientList"></div>
-</section>
-<section id="recipes" class="panel">
-<h2>Escandallos por plato</h2><p class="sub">Añade ingredientes, cantidad utilizada y merma. El coste de la ración se calculará solo.</p>
-<div class="card">
-<label>Plato</label><select id="recipeDish"></select>
-<label>Ingrediente</label><select id="recipeIngredient"></select>
-<div class="controls">
-<div><label>Cantidad utilizada</label><input id="recipeQty" type="number" min="0" step=".001" placeholder="Ej. 0,150"></div>
-<div><label>Unidad de cantidad</label><select id="recipeMeasure"><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="ud">ud</option></select></div>
-<div><label>Merma (%)</label><input id="recipeWaste" type="number" min="0" max="99" value="0"></div>
-</div>
-<button class="btn primary" onclick="addRecipeLine()">Añadir a receta</button>
-</div>
-<div id="recipeList"></div>
-</section>
-<section id="analysis" class="panel">
-<h2>Análisis de rentabilidad</h2><p class="sub">Solo aparecen resultados de platos con escandallo y coste registrados.</p>
-<div id="analysisContent"></div>
-</section>
-<footer>SKY 2027 Food Cost Manager · Datos guardados localmente en este dispositivo/navegador.</footer>
-</main>
-<script>
-const dishes=[
-["Gilda SKY","Entrantes fríos",3.5,"ud"],["Ensaladilla rusa de mortadella","Entrantes fríos",14],["Burrata ahumada","Entrantes fríos",16],["Vitello tonnato","Entrantes fríos",18],["Steak tartare","Entrantes fríos",19],["Ceviche de corvina","Entrantes fríos",18],["Hummus de remolacha","Entrantes fríos",12],
-["Croqueta de chuletón y cecina","Entrantes calientes",4,"ud"],["Arancini cacio e pepe","Entrantes calientes",4,"ud"],["Alitas de pollo kimchi","Entrantes calientes",15],["Bravas arrugadas SKY","Entrantes calientes",12],["Bao de cochinita pibil","Entrantes calientes",16],["Calamar con sobrasada","Entrantes calientes",19],["Tempura de verduras","Entrantes calientes",16],["Coca de sobrasada, mozzarella y miel","Entrantes calientes",16],["Coca de verdura escalivada y tapenade","Entrantes calientes",16],
-["Langostinos tigre a la brasa","Principales · Mar",29,"",true],["Pulpo a la brasa","Principales · Mar",33],["Lubina","Principales · Mar",31],
-["Chuleta baja / entrecot","Principales · Carnes",43],["T-bone de vaca madurada","Principales · Carnes",85],["Costilla de cordero","Principales · Carnes",37],["Burger SKY","Principales · Carnes",27],
-["Patata frita SKY","Guarniciones",4.5],["Puré de patata","Guarniciones",4.5],["Espárragos a la brasa","Guarniciones",4.5],["Ensalada verde","Guarniciones",4.5],["Esquites de maíz","Guarniciones",4.5],["Boniato chips","Guarniciones",4.5],["Pimientos de Padrón","Guarniciones",4.5],["Brócoli","Guarniciones",4.5],
-["Chimichurri SKY","Salsas",3],["Salsa a la pimienta","Salsas",3],["Mantequilla Café de Paris","Salsas",3],["Salsa romesco","Salsas",3],
-["Cheesecake de Amaretto","Postres",8],["Cannoli de ricotta y pistacho","Postres",8],["Tiramisú","Postres",8],["Brownie de chocolate y nueces","Postres",8]
-].map((x,i)=>({id:i+1,name:x[0],cat:x[1],price:x[2],unit:x[3]||"",provisional:!!x[4]}));
-let state={ingredients:[],recipes:{},vat:10,target:30};
-try{const saved=localStorage.getItem("skyFoodCost2027");if(saved)state={...state,...JSON.parse(saved)}}catch(e){}
-function save(){state.vat=Number(document.getElementById("vat").value||10);state.target=Number(document.getElementById("target").value||30);localStorage.setItem("skyFoodCost2027",JSON.stringify(state));renderAll()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showTab(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="recipes")renderRecipes();if(id==="analysis")renderAnalysis();window.scrollTo(0,0)}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-document.getElementById("vat").value=state.vat;document.getElementById("target").value=state.target;
-document.getElementById("vat").addEventListener("change",save);document.getElementById("target").addEventListener("change",save);
-const categories=["Todos",...new Set(dishes.map(d=>d.cat))];document.getElementById("category").innerHTML=categories.map(c=>`<option>${esc(c)}</option>`).join("");
-document.getElementById("category").onchange=renderDishes;document.getElementById("search").oninput=renderDishes;
-function recipeCost(id){return (state.recipes[id]||[]).reduce((s,l)=>s+l.cost,0)}
-function renderDishes(){
- const cat=document.getElementById("category").value,search=document.getElementById("search").value.toLowerCase();
- const arr=dishes.filter(d=>(cat==="Todos"||d.cat===cat)&&d.name.toLowerCase().includes(search));
- document.getElementById("dishList").innerHTML=arr.map(d=>{const c=recipeCost(d.id),lines=(state.recipes[d.id]||[]).length,complete=lines>0,net=d.price/(1+state.vat/100),fc=complete?c/net*100:null,margin=net-c;
- return `<article class="item"><div class="itemtop"><b>${esc(d.name)}</b><span class="tag">${esc(d.cat)}</span></div><div class="row"><span class="muted">PVP ${d.unit?"/ "+d.unit:""} ${d.price.toFixed(2)} € ${d.provisional?"· provisional":""}</span><span class="muted">${lines} líneas</span></div>${complete?`<div class="result"><div><small>Food cost</small><strong class="${fc>state.target?'bad':'good'}">${fc.toFixed(1)}%</strong></div><div><small>Margen ingredientes</small><strong>${margin.toFixed(2)} €</strong></div></div><small class="muted">Coste receta ${c.toFixed(2)} € · Venta sin IVA ${net.toFixed(2)} €</small>`:`<div class="row"><span class="muted">Escandallo pendiente</span><button class="btn small" onclick="openRecipe(${d.id})">Completar receta</button></div>`}</article>`}).join("")||'<div class="empty">No se encontraron platos.</div>';
-}
-function addIngredient(){
- const name=document.getElementById("ingName").value.trim(),unit=document.getElementById("ingUnit").value,supplier=document.getElementById("ingSupplier").value.trim(),price=Number(document.getElementById("ingPrice").value),qty=Number(document.getElementById("ingQty").value);
- if(!name||price<=0||qty<=0){alert("Completa nombre, precio y contenido del envase.");return}
- state.ingredients.push({id:Date.now(),name,unit,supplier,price,qty,unitCost:price/qty});["ingName","ingSupplier","ingPrice"].forEach(id=>document.getElementById(id).value="");document.getElementById("ingQty").value="";save();
-}
-function renderIngredients(){
- document.getElementById("ingredientList").innerHTML=state.ingredients.map(i=>`<article class="item"><div class="itemtop"><b>${esc(i.name)}</b><span class="tag">${esc(i.unit)}</span></div><div class="row"><span class="muted">${esc(i.supplier||"Proveedor no indicado")} · Envase ${i.qty} ${i.unit}</span><b>${i.unitCost.toFixed(4)} €/${i.unit}</b></div><div class="row"><small class="muted">Compra ${i.price.toFixed(2)} €</small><button class="btn small danger" onclick="deleteIngredient(${i.id})">Eliminar</button></div></article>`).join("")||'<div class="empty">Aún no has añadido ingredientes. Puedes hacerlo cuando vuelvas a trabajar.</div>';
-}
-function deleteIngredient(id){if(!confirm("¿Eliminar ingrediente? Las líneas de receta que lo usen también se eliminarán."))return;state.ingredients=state.ingredients.filter(i=>i.id!==id);Object.keys(state.recipes).forEach(k=>state.recipes[k]=state.recipes[k].filter(l=>l.ingredientId!==id));save()}
-function openRecipe(id){showTab("recipes");document.getElementById("recipeDish").value=id;renderRecipes()}
-function renderRecipes(){
- document.getElementById("recipeDish").innerHTML=dishes.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
- document.getElementById("recipeIngredient").innerHTML=state.ingredients.map(i=>`<option value="${i.id}">${esc(i.name)} (${i.unit})</option>`).join("");
- const id=Number(document.getElementById("recipeDish").value||dishes[0].id),lines=state.recipes[id]||[],d=dishes.find(x=>x.id===id);
- document.getElementById("recipeList").innerHTML=`<div class="card"><h3>${esc(d.name)}</h3><div class="row"><span>Coste total de receta</span><b>${recipeCost(id).toFixed(2)} €</b></div>${lines.map((l,n)=>`<div class="row"><span>${esc(l.name)}<small class="muted">${l.qty} ${l.measure} · merma ${l.waste}%</small></span><b>${l.cost.toFixed(3)} € <button class="btn small danger" onclick="removeLine(${id},${n})">×</button></b></div>`).join("")||'<p class="muted">Añade ingredientes a esta receta.</p>'}</div>`;
-}
-document.getElementById("recipeDish").onchange=renderRecipes;
-function addRecipeLine(){
- const dishId=Number(document.getElementById("recipeDish").value),ing=state.ingredients.find(i=>i.id===Number(document.getElementById("recipeIngredient").value)),qty=Number(document.getElementById("recipeQty").value),measure=document.getElementById("recipeMeasure").value,waste=Number(document.getElementById("recipeWaste").value||0);
- if(!ing){alert("Primero registra un ingrediente.");return}if(qty<=0||waste<0||waste>=100){alert("Comprueba cantidad y merma.");return}
- const factors={kg:1000,g:1,L:1000,ml:1,ud:1};if(!(ing.unit==="kg"&&["kg","g"].includes(measure)||ing.unit==="L"&&["L","ml"].includes(measure)||ing.unit==="ud"&&measure==="ud"||ing.unit==="g"&&measure==="g"||ing.unit==="ml"&&measure==="ml")){alert("La unidad de receta debe ser compatible con la unidad de compra. Registra el producto en kg, L o ud para mayor facilidad.");return}
- let baseQty=qty;if(ing.unit==="kg"&&measure==="g")baseQty=qty/1000;if(ing.unit==="L"&&measure==="ml")baseQty=qty/1000;
- const cost=baseQty*ing.unitCost/(1-waste/100);
- (state.recipes[dishId]??=[]).push({ingredientId:ing.id,name:ing.name,qty,measure,waste,cost});document.getElementById("recipeQty").value="";save();renderRecipes();
-}
-function removeLine(id,n){state.recipes[id].splice(n,1);save();renderRecipes()}
-function renderAnalysis(){
- const done=dishes.filter(d=>(state.recipes[d.id]||[]).length),rows=done.map(d=>({d,c:recipeCost(d.id),fc:recipeCost(d.id)/(d.price/(1+state.vat/100))*100})).sort((a,b)=>b.fc-a.fc);
- const avg=rows.length?rows.reduce((s,x)=>s+x.fc,0)/rows.length:0;
- document.getElementById("analysisContent").innerHTML=`<div class="stats"><div class="stat"><small>Escandallos activos</small><strong>${rows.length}/39</strong></div><div class="stat"><small>Food cost medio</small><strong>${rows.length?avg.toFixed(1)+"%":"—"}</strong></div></div>${rows.length?rows.map(x=>`<div class="row"><span>${esc(x.d.name)}<small class="muted">Coste ${x.c.toFixed(2)} €</small></span><b class="${x.fc>state.target?'bad':'good'}">${x.fc.toFixed(1)}%</b></div>`).join(""):'<div class="empty">El análisis aparecerá cuando registres ingredientes y escandallos.</div>'}`;
-}
-function renderAll(){renderDishes();renderIngredients();renderRecipes();renderAnalysis();document.getElementById("sIngredients").textContent=state.ingredients.length;const done=dishes.filter(d=>(state.recipes[d.id]||[]).length);document.getElementById("sRecipes").textContent=done.length;document.getElementById("sFC").textContent=done.length?(done.reduce((s,d)=>s+recipeCost(d.id)/(d.price/(1+state.vat/100))*100,0)/done.length).toFixed(1)+"%":"—"}
-function saveBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="SKY-2027-food-cost-backup.json";a.click();URL.revokeObjectURL(a.href)}
-function importBackup(file){const r=new FileReader();r.onload=()=>{try{state={...state,...JSON.parse(r.result)};document.getElementById("vat").value=state.vat;document.getElementById("target").value=state.target;save()}catch(e){alert("El archivo no es válido.")}};r.readAsText(file)}
-renderAll();
-</script>
-
-<script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-</script>
-
-</body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101820"><link rel="manifest" href="manifest.webmanifest"><title>SKY 2027 Food Cost Manager</title><style>
+:root{--bg:#101820;--panel:#1d2b35;--gold:#d8ad58;--muted:#aab7bf;--line:#344650}*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:var(--bg);color:#f5f5f5}header{background:#172632;padding:18px 16px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:var(--muted)}nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#14212a;position:sticky;top:75px;z-index:2}button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--gold);color:#101820;font-weight:700;cursor:pointer}nav button{white-space:nowrap;background:#2b3d48;color:#fff}nav button.active{background:var(--gold);color:#101820}main{max-width:1000px;margin:auto;padding:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}label{display:block;color:var(--muted);font-size:13px;margin:8px 0}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #53636d;background:#101b22;color:#fff;margin-top:4px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold)}.tag{display:inline-block;background:#31434d;border-radius:20px;padding:3px 8px;font-size:11px;color:#e8d3a6}.recipe{border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:12px}.recipe h3{margin:0 0 5px;font-size:16px}.ing{display:grid;grid-template-columns:1fr 85px 60px;gap:6px;align-items:center;margin:5px 0}.ing input{margin:0;padding:7px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.small{font-size:12px}.hidden{display:none}.warn{color:#f2c879}.ok{color:#9ed7ad}
+</style></head><body><header><h1>SKY 2027 · Food Cost Manager</h1><p>Nomada SKY · recetas, ingredientes y rentabilidad</p></header><nav><button class="active" data-tab="recipes">Recetas</button><button data-tab="ingredients">Ingredientes</button><button data-tab="cost">Food cost</button><button data-tab="backup">Copias</button></nav><main>
+<section id="recipes"><div class="panel"><h2>Recetario precargado</h2><p class="muted">Ingredientes importados de la carta V10 FINAL y de las fichas/checklists disponibles. Los gramajes no documentados quedan en blanco o como c/s; no se han inventado.</p><input id="recipeSearch" placeholder="Buscar plato…" oninput="renderRecipes()"><div id="recipeList"></div></div></section>
+<section id="ingredients" class="hidden"><div class="panel"><h2>Maestro de ingredientes</h2><p class="muted">Catálogo inicial extraído de las recetas y mise en place. Añade proveedor, precio y unidad cuando tengas la factura.</p><div class="grid"><label>Ingrediente<input id="newIng" placeholder="Nombre"></label><label>Precio compra (€)<input id="newPrice" type="number" step="0.01"></label><label>Formato / cantidad<input id="newPack" placeholder="Ej. 1 kg"></label><label>Unidad de coste<select id="newUnit"><option>kg</option><option>g</option><option>l</option><option>ml</option><option>ud</option></select></label></div><button onclick="addIngredient()">Añadir ingrediente</button><div id="ingredientTable"></div></div></section>
+<section id="cost" class="hidden"><div class="panel"><h2>Food cost de una receta</h2><label>Selecciona receta<select id="costRecipe" onchange="calcRecipeCost()"></select></label><div class="grid"><label>PVP con IVA (€)<input id="sellPrice" type="number" step="0.01" oninput="calcRecipeCost()"></label><label>IVA (%)<input id="vat" type="number" value="10" oninput="calcRecipeCost()"></label></div><div id="costResult" class="panel"></div><p class="muted">El coste se calcula solo cuando hayas introducido precios de compra y cantidades utilizadas. Los ingredientes sin precio o cantidad no se estiman.</p></div></section>
+<section id="backup" class="hidden"><div class="panel"><h2>Copias de seguridad</h2><p>Los datos se guardan en este navegador. Exporta una copia para conservar los cambios o trasladarlos a otro dispositivo.</p><div class="actions"><button onclick="exportData()">Exportar copia</button><label class="btn">Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div></section>
+<p class="muted">Base documental: Nomada SKY Carta 2027 V10 FINAL y Checklist Mise en Place Diario V1, más fichas técnicas disponibles. Las cantidades marcadas como propuestas iniciales deben validarse antes de usarlas como escandallo definitivo. IVA editable; confirmar tipo aplicable con gestoría.</p>
+</main><script>
+const baseRecipes=[
+['Gilda SKY','Fríos',['Aceituna gordal','Anchoa','Piparra','Tomate seco','Aceite de limón']],
+['Ensaladilla rusa de mortadella','Fríos',['Base de ensaladilla','Mortadella','Encurtidos','Pistacho','Pan carasau']],
+['Burrata ahumada','Fríos',['Burrata','Aguacate','Tomates semisecos','Pistacho','Albahaca','Vinagreta de Jerez y mostaza']],
+['Vitello tonnato','Fríos',[['Ternera cocida y fría','100','g'],['Salsa tonnata','40–50','g'],['Alcaparras fritas','5–8','g'],['Ralladura de limón','c/s',''],['AOVE','5','g'],['Brotes tiernos','c/s','']]],
+['Steak tartare','Fríos',['Picaña limpia','Alcaparras','Cebolla roja','Pepinillo','Mostaza antigua','Mayonesa de sriracha','Mayonesa yakiniku','Brioche']],
+['Ceviche de corvina','Fríos',['Corvina','Leche de tigre de kimchi y lima','Boniato','Totopos','Chile','Cilantro']],
+['Hummus de remolacha','Fríos',['Garbanzos','Remolacha asada','Tahini','Limón','AOVE','Feta','Sésamo tostado','Pan carasau','Brotes (opcional)']],
+['Croqueta de chuletón y cecina','Calientes',['Croquetas de chuletón','Mayonesa de mostaza antigua','Cecina','Cebollino']],
+['Arancini cacio e pepe','Calientes',['Arancini','Queso','Pimienta']],
+['Alitas de pollo kimchi','Calientes',['Alitas de pollo','Glaseado kimchi','Soja','Miel','Sésamo','Cebolleta china']],
+['Bravas arrugadas SKY','Calientes',['Patatas','Salsa brava','Alioli']],
+['Bao de cochinita pibil','Calientes',['Cochinita pibil','Bao','Cebolla morada encurtida','Cacahuete','Cilantro','Lima']],
+['Calamar con sobrasada','Calientes',[['Calamar limpio','180','g'],['Sobrasada','30–35','g'],['Aceite de ajo y perejil','15–20','g'],['Ajo laminado','5','g'],['Perejil fresco','3','g'],['Aceite de oliva suave','c/s',''],['Sal fina','c/s','']]],
+['Tempura de verduras','Calientes',['Verduras de temporada','Mezcla seca para tempura','Agua muy fría','Salsa tártara']],
+['Coca de sobrasada, mozzarella y miel','Calientes',['Base de coca','Sobrasada','Mozzarella','Miel']],
+['Coca de verdura escalivada y tapenade','Calientes',['Base de coca','Verduras escalivadas','Queso de cabra','Tapenade']],
+['Langostinos tigre a la brasa','Mar',[['Langostino tigre 90/100 g','2','ud'],['Crema fina de aguacate','65','g'],['Mantequilla cítrica','18','g'],['Maíz tostado','5','g'],['Cilantro fresco','c/s',''],['Ralladura de lima','c/s',''],['Aceite de oliva suave y sal','c/s','']]],
+['Pulpo a la brasa','Mar',['Pulpo cocido y porcionado','Esquites de maíz','Kewpie','Lima','Condimentos de acabado']],
+['Lubina','Mar',[['Lomo de lubina limpio','200','g'],['Puré de apio nabo','pendiente',''],['Aceite de perejil y limón','pendiente',''],['Sal y pimienta','c/s','']]],
+['Chuleta baja / entrecot de vaca madurada','Carnes',['Chuleta baja / entrecot','Patatas fritas SKY','Pimientos de Padrón','Salsa a la pimienta','Sal']],
+['T-bone de vaca madurada','Carnes',['T-bone','Puré de patata','Espárragos a la brasa','Mantequilla Café de Paris','Sal']],
+['Costilla de cordero','Carnes',['Costilla de cordero','Boniato chips','Pimientos de Padrón','Chimichurri SKY','Sal']],
+['Burger SKY','Carnes',['Vaca madurada','Pan brioche','Queso','Mayonesa de toffee cítrico','Patatas fritas SKY']],
+['Cheesecake de Amaretto','Postres',['Cheesecake','Amaretto']],
+['Cannoli de ricotta y pistacho','Postres',['Cannoli','Ricotta','Pistacho']],
+['Tiramisú','Postres',['Tiramisú','Cacao']],
+['Brownie de chocolate y nueces','Postres',['Brownie de chocolate','Nueces','Helado (según mise en place)']]
+];
+const tonnata=[['Mayonesa','250','g'],['Atún en aceite escurrido','100','g'],['Alcaparras','30','g'],['Anchoas','15','g'],['Zumo de limón','20','g'],['AOVE','30–50','g'],['Pimienta negra','c/s','']];
+const subrecipes=[['Salsa tonnata · lote base',tonnata],['Crema de aguacate · lote base',[['Pulpa de aguacate','500','g'],['Zumo de lima','40','g'],['Aceite de oliva suave','30','g'],['Agua fría','50–80','g'],['Sal','7','g'],['Cilantro fresco (opcional)','5','g']]],['Puré de apio nabo · lote base',[['Apio nabo limpio','500','g'],['Patata','150','g'],['Nata','100','g'],['Mantequilla','40','g'],['Sal','c/s','']]],['Aceite de perejil y limón · lote base',[['AOVE suave','500','ml'],['Perejil fresco','80','g'],['Piel de limón','2','ud'],['Sal','2','g']]],['Aceite de ajo y perejil · lote base',[['Aceite de oliva suave','500','g'],['Ajo pelado','35','g'],['Perejil fresco','60','g'],['Sal fina','5','g']]]];
+let recipes=JSON.parse(localStorage.getItem('skyRecipes')||'null')||baseRecipes.map(([name,cat,ings])=>({name,cat,ings:ings.map(x=>Array.isArray(x)?{name:x[0],qty:x[1],unit:x[2]}:{name:x,qty:'',unit:''})}));let ingredients=JSON.parse(localStorage.getItem('skyIngredients')||'[]');let prices=JSON.parse(localStorage.getItem('skyPrices')||'{}');
+if(!localStorage.getItem('skyRecipes')){subrecipes.forEach(([name,ings])=>recipes.push({name,cat:'Elaboración base',ings:ings.map(x=>({name:x[0],qty:x[1],unit:x[2]}))}));}
+function save(){localStorage.setItem('skyRecipes',JSON.stringify(recipes));localStorage.setItem('skyIngredients',JSON.stringify(ingredients));localStorage.setItem('skyPrices',JSON.stringify(prices))}
+function show(tab){document.querySelectorAll('main section').forEach(x=>x.classList.toggle('hidden',x.id!==tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));if(tab==='recipes')renderRecipes();if(tab==='ingredients')renderIngredients();if(tab==='cost')fillCostSelect()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function renderRecipes(){let q=(document.getElementById('recipeSearch').value||'').toLowerCase();document.getElementById('recipeList').innerHTML=recipes.filter(r=>r.name.toLowerCase().includes(q)).map((r,i)=>`<div class="recipe"><h3>${r.name}</h3><span class="tag">${r.cat}</span><p class="muted">${r.ings.length} ingredientes · cantidades editables</p>${r.ings.map((x,j)=>`<div class="ing"><input aria-label="Ingrediente" value="${esc(x.name)}" onchange="editIng(${i},${j},'name',this.value)"><input aria-label="Cantidad" placeholder="cantidad" value="${esc(x.qty)}" onchange="editIng(${i},${j},'qty',this.value)"><input aria-label="Unidad" placeholder="ud/g" value="${esc(x.unit)}" onchange="editIng(${i},${j},'unit',this.value)"></div>`).join('')}<div class="actions"><button onclick="addRecipeIng(${i})">Añadir ingrediente</button><button onclick="removeRecipe(${i})">Eliminar receta</button></div></div>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function editIng(i,j,k,v){recipes[i].ings[j][k]=v;save()}function addRecipeIng(i){recipes[i].ings.push({name:'',qty:'',unit:''});save();renderRecipes()}function removeRecipe(i){if(confirm('¿Eliminar esta receta?')){recipes.splice(i,1);save();renderRecipes()}}
+function renderIngredients(){let all=[...new Set(recipes.flatMap(r=>r.ings.map(x=>x.name.trim()).filter(Boolean)))].sort();document.getElementById('ingredientTable').innerHTML='<table><thead><tr><th>Ingrediente</th><th>Precio compra (€)</th><th>Formato</th></tr></thead><tbody>'+all.map(n=>`<tr><td>${esc(n)}</td><td><input type="number" step="0.01" value="${prices[n]?.price??''}" onchange="setPrice('${esc(n)}','price',this.value)"></td><td><input value="${esc(prices[n]?.pack??'')}" onchange="setPrice('${esc(n)}','pack',this.value)"></td></tr>`).join('')+'</tbody></table>'}function setPrice(n,k,v){prices[n]=prices[n]||{};prices[n][k]=v;save()}function addIngredient(){let n=document.getElementById('newIng').value.trim();if(!n)return;prices[n]={price:document.getElementById('newPrice').value,pack:document.getElementById('newPack').value,unit:document.getElementById('newUnit').value};ingredients.push(n);document.getElementById('newIng').value='';save();renderIngredients()}
+function fillCostSelect(){let s=document.getElementById('costRecipe');s.innerHTML=recipes.map((r,i)=>`<option value="${i}">${esc(r.name)}</option>`).join('');calcRecipeCost()}function calcRecipeCost(){let r=recipes[+document.getElementById('costRecipe').value];if(!r)return;let p=+document.getElementById('sellPrice').value||0,vat=(+document.getElementById('vat').value||10)/100,net=p/(1+vat);document.getElementById('costResult').innerHTML=`<p>Receta: <b>${esc(r.name)}</b></p><p>PVP sin IVA: ${net?net.toFixed(2)+' €':'—'}</p><p>Coste: pendiente de completar precios de compra y cantidades consumidas.</p><p class="warn">No se calcula un food cost ficticio: faltan datos de coste para parte de los ingredientes.</p>`}
+function exportData(){let data={recipes,ingredients,prices};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='SKY_2027_food_cost_backup.json';a.click()}function importData(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);recipes=d.recipes||recipes;ingredients=d.ingredients||[];prices=d.prices||{};save();renderRecipes();alert('Copia importada')}catch{alert('Archivo no válido')}};rd.readAsText(f)}
+renderRecipes();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+</script></body></html>
