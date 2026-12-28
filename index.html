@@ -4,7 +4,7 @@
 </style></head><body><header><h1>SKY 2027 · Food Cost Manager</h1><p>Nomada SKY · recetas, ingredientes y rentabilidad</p></header><nav><button class="active" data-tab="recipes">Recetas</button><button data-tab="ingredients">Ingredientes</button><button data-tab="invoices">Albaranes</button><button data-tab="cost">Food cost</button><button data-tab="backup">Copias</button></nav><main>
 <section id="invoices" class="hidden"><div class="panel"><h2>Escanear albarán</h2>
 <p class="muted">Haz una foto con la cámara o selecciona una imagen. El OCR se procesa en el navegador. Revisa los datos antes de guardar.</p>
-<label>Foto o imagen del albarán<input id="invoiceImage" type="file" accept="image/*" capture="environment" onchange="readInvoice(event)"></label>
+<label>Seleccionar foto del albarán (cámara o galería)<input id="invoiceImage" type="file" accept="image/*" onchange="readInvoice(event)"></label>
 <p id="ocrStatus" class="muted">Admite imágenes JPG, PNG y WEBP. PDF en una próxima mejora.</p>
 <div id="ocrRaw" class="small muted" style="white-space:pre-wrap;max-height:150px;overflow:auto"></div><div id="invoicePreview"></div>
 <div class="actions"><button id="saveInvoiceBtn" class="hidden" onclick="saveInvoicePrices()">Confirmar y guardar precios</button><button id="clearInvoiceBtn" class="hidden" onclick="clearInvoice()">Cancelar</button></div>
